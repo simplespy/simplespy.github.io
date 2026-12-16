@@ -39,6 +39,18 @@
         .venue { color: #555; }
         .award { color: #b8860b; }
         .mentor { color: #00918C; font-weight: bold; cursor: help; }
+        .pub-view-input { position: absolute; opacity: 0; pointer-events: none; }
+        .pub-head { display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+        .pub-switch { font-size: 0.85em; color: #999; font-weight: normal; }
+        .pub-switch label { cursor: pointer; color: #00918C; }
+        .pub-switch label:hover { text-decoration: underline; }
+        #pv-selected:checked ~ .pub-head label[for="pv-selected"],
+        #pv-full:checked ~ .pub-head label[for="pv-full"] { color: #333; font-weight: bold; cursor: default; text-decoration: none; }
+        #pv-selected:focus-visible ~ .pub-head label[for="pv-selected"],
+        #pv-full:focus-visible ~ .pub-head label[for="pv-full"] { outline: 2px solid #00918C; outline-offset: 2px; }
+        .pub-full { display: none; }
+        #pv-full:checked ~ .pub-full { display: block; }
+        #pv-full:checked ~ .pub-selected { display: none; }
         .pub-note { font-size: 0.8em; color: #666; margin-top: -0.3em; }
     </style>
 </head>
@@ -74,6 +86,8 @@
 
     <h2>News</h2>
     <ul class="news">
+            <li><span class="date">Dec 2026</span><span> Guest lecture on agent security from first principles at SJTU. </span></li>
+            <li><span class="date">Nov 2026</span><span> Hallucinations on the Board accepted to EACL 2027.</span></li>
             <li><span class="date">Sep 2026</span><span> Paper on cross-user poisoning in multi-user language agents accepted to NeurIPS 2026.</span></li>
             <li><span class="date">Sep 2026</span><span>🏆 Representation-aligned auxiliary supervision received the <strong>Outstanding Runner-Up Award</strong> at the NeurIPS 2026 LP4FM Workshop.</span></li>
             <li><span class="date">Sep 2026</span><span> Verifiable process supervision for LLMs accepted to COLM 2026.</span></li>
@@ -112,132 +126,182 @@
         </ul>
     </details>
 
-    <h2>Publications</h2>
+    <input type="radio" name="pub-view" id="pv-selected" class="pub-view-input" checked>
+    <input type="radio" name="pub-view" id="pv-full" class="pub-view-input">
+    <div class="pub-head">
+        <h2>Publications</h2>
+        <span class="pub-switch"><label for="pv-selected">Selected</label> &nbsp;|&nbsp; <label for="pv-full">Full list</label></span>
+    </div>
     <p class="pub-note"><span class="mentor">&dagger;</span> Co-mentored project</p>
 
-    <h3 class="topic">AI &amp; Language Models</h3>
-    <ul class="pubs">
-        <li>
-            <div><em><a href="https://www.arxiv.org/abs/2511.17671" target="_blank" rel="external">Cross-User Poisoning: User-Task Boundary Failures in Multi-User Collaborative Language Agents</a></em></div>
-            <div>Atharv Singh Patlan, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, S. Ashwin Hebbar, Prateek Mittal, Pramod Viswanath</div>
-            <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2026</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2605.12519" target="_blank" rel="external">Correct Answers from Sound Reasoning: Verifiable Process Supervision for Language Models</a></em></div>
-            <div>Kyuyoung Kim, Kevin Wang, Yunfei Xie, Peiyang Xu, <strong>Peiyao Sheng</strong>, Chen Wei, Zhangyang Wang, Jinwoo Shin, Pramod Viswanath, Sewoong Oh</div>
-            <div class="venue">Conference on Language Modeling (COLM), 2026</div>
-        </li>
-        <li>
-            <div><em>Representation-Aligned Auxiliary Supervision for Language Model Adaptation</em></div>
-            <div>Kyuyoung Kim, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, Ashwin Hebbar, Peiyang Xu, Yunfei Xie, Kevin Wang, Rui Xin, Chen Wei, Zhangyang Wang, Jinwoo Shin, Pramod Viswanath, Sewoong Oh</div>
-            <div class="venue"><a href="https://lp4fm.github.io/" target="_blank" rel="external">NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models</a></div>
-            <div class="award">🏆 Outstanding Runner-Up Award</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/pdf/2608.04240" target="_blank" rel="external">Hallucinations on the Board: Tool-Augmented Evaluation of LLM Chess Commentary</a></em></div>
-            <div>Ashwin Hebbar, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, Sewoong Oh, Pramod Viswanath</div>
-            <div class="venue">Preprint 2026</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2503.16248" target="_blank" rel="external">Real AI Agents with Fake Memories: Fatal Context Manipulation Attacks on Web3 Agents</a></em></div>
-            <div>Atharv Singh Patlan, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, S. Ashwin Hebbar, Prateek Mittal, Pramod Viswanath</div>
-            <div class="venue"><a href="https://fc26.ifca.ai/" target="_blank" rel="external">Financial Cryptography and Data Security (FC), 2026</a></div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2506.11928" target="_blank" rel="external">LiveCodeBench Pro: How Do Olympiad Medalists Judge LLMs in Competitive Programming?</a></em></div>
-            <div>Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Hansen He, Dongruixuan Li, Stanley Wei, Hangyi Hao, Jianzhu Yao, <strong>Peiyao Sheng</strong>, Zixuan Wang, Wenhao Chai, Aleksandra Korolova, Peter Henderson, Sanjeev Arora, Pramod Viswanath, Jingbo Shang, Saining Xie</div>
-            <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2025</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2502.07760" target="_blank" rel="external">Scalable Fingerprinting of Large Language Models</a></em></div>
-            <div>Anshul Nasery, Jonathan Hayase, Creston Brooks, <strong>Peiyao Sheng</strong>, Himanshu Tyagi, Pramod Viswanath, Sewoong Oh</div>
-            <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2025</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/html/2506.04636v2" target="_blank" rel="external">CHANCERY: Evaluating Corporate Governance Reasoning Capabilities in Language Models</a></em></div>
-            <div>Lucas Irwin, Arda Kaz, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, Pramod Viswanath</div>
-            <div class="venue">Preprint 2025</div>
-        </li>
-        <li>
-            <div><em>GANs for Children: A Generative Data Augmentation Strategy for Children Speech Recognition</em></div>
-            <div><strong>Peiyao Sheng</strong>, Zhuolin Yang, Yanmin Qian</div>
-            <div class="venue"><a href="https://cmsworkshops.com/ASRU2019/Papers/ViewPaper.asp?PaperNum=1134" target="_blank" rel="external">IEEE Automatic Speech Recognition and Understanding Workshop (ASRU), 2019</a></div>
-        </li>
-        <li>
-            <div><em>Data Augmentation using Conditional Generative Adversarial Networks for Robust Speech Recognition</em></div>
-            <div><strong>Peiyao Sheng</strong>, Zhuolin Yang, Hu Hu, Tian Tan, Yanmin Qian</div>
-            <div class="venue"><a href="http://iscslp2018.org/" target="_blank" rel="external">International Symposium on Chinese Spoken Language Processing (ISCSLP), 2018</a></div>
-        </li>
-    </ul>
+    <div class="pub-selected">
+        <ul class="pubs">
+            <li>
+                <div><em><a href="https://www.arxiv.org/abs/2511.17671" target="_blank" rel="external">Cross-User Poisoning: User-Task Boundary Failures in Multi-User Collaborative Language Agents</a></em></div>
+                <div>Atharv Singh Patlan, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, S. Ashwin Hebbar, Prateek Mittal, Pramod Viswanath</div>
+                <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2026</div>
+            </li>
+            <li>
+                <div><em>Representation-Aligned Auxiliary Supervision for Language Model Adaptation</em></div>
+                <div>Kyuyoung Kim, <strong>Peiyao Sheng</strong>, Ashwin Hebbar, Peiyang Xu, Yunfei Xie, Kevin Wang, Rui Xin, Chen Wei, Zhangyang Wang, Jinwoo Shin, Pramod Viswanath, Sewoong Oh</div>
+                <div class="venue"><a href="https://lp4fm.github.io/" target="_blank" rel="external">NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models</a></div>
+                <div class="award">🏆 Outstanding Runner-Up Award</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/pdf/2608.04240" target="_blank" rel="external">Hallucinations on the Board: Tool-Augmented Evaluation of LLM Chess Commentary</a></em></div>
+                <div>Ashwin Hebbar, <strong>Peiyao Sheng</strong>, Sewoong Oh, Pramod Viswanath</div>
+                <div class="venue"><a href="https://2027.eacl.org/" target="_blank" rel="external">European Chapter of the Association for Computational Linguistics, 2027</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2503.16248" target="_blank" rel="external">Real AI Agents with Fake Memories: Fatal Context Manipulation Attacks on Web3 Agents</a></em></div>
+                <div>Atharv Singh Patlan, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, S. Ashwin Hebbar, Prateek Mittal, Pramod Viswanath</div>
+                <div class="venue"><a href="https://fc26.ifca.ai/" target="_blank" rel="external">Financial Cryptography and Data Security (FC), 2026</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2502.07760" target="_blank" rel="external">Scalable Fingerprinting of Large Language Models</a></em></div>
+                <div>Anshul Nasery, Jonathan Hayase, Creston Brooks, <strong>Peiyao Sheng</strong>, Himanshu Tyagi, Pramod Viswanath, Sewoong Oh</div>
+                <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2025</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2405.01459" target="_blank" rel="external">Unconditionally Safe Light Client</a></em></div>
+                <div>Niusha Moshrefi, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, Soubhik Deb, Sreeram Kannan, Pramod Viswanath</div>
+                <div class="venue">International Conference on Blockchain (ICBC), 2025</div>
+                <div class="award">🏆 Best Paper Award</div>
+            </li>
+            <li>
+                <div><em><a href="https://dl.acm.org/doi/10.1145/3460120.3484566" target="_blank" rel="external">BFT Protocol Forensics</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Gerui Wang, Kartik Nayak, Sreeram Kannan, Pramod Viswanath</div>
+                <div class="venue"><a href="https://www.sigsac.org/ccs/CCS2021/" target="_blank" rel="external">ACM Conference on Computer and Communications Security (CCS), 2021</a></div>
+                <div class="award">🏆 Best Paper Runner-Up</div>
+            </li>
+        </ul>
+    </div>
 
-    <h3 class="topic">Decentralized Systems &amp; Security</h3>
-    <ul class="pubs">
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2405.01459" target="_blank" rel="external">Unconditionally Safe Light Client</a></em></div>
-            <div>Niusha Moshrefi, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, Soubhik Deb, Sreeram Kannan, Pramod Viswanath</div>
-            <div class="venue">International Conference on Blockchain (ICBC), 2025</div>
-            <div class="award">🏆 Best Paper Award</div>
-        </li>
-        <li>
-            <div><em><a href="https://eprint.iacr.org/2024/923" target="_blank" rel="external">On Orchestrating Parallel Broadcasts for Distributed Ledgers</a></em></div>
-            <div><strong>Peiyao Sheng</strong>, Chenyuan Wu, Dahlia Malkhi, Michael K. Reiter, Chrysoula Stathakopoulou, Michael Wei, Maofan Yin</div>
-            <div class="venue">Preprint 2024</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2402.07241" target="_blank" rel="external">Proof of Diligence: Cryptoeconomic Security for Rollups</a></em></div>
-            <div><strong>Peiyao Sheng</strong>, Ranvir Rana, Himanshu Tyagi, Pramod Viswanath</div>
-            <div class="venue"><a href="https://aftconf.github.io/aft24/index.html" target="_blank" rel="external">Advances in Financial Technologies (AFT), 2024</a></div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2305.09123" target="_blank" rel="external">CFT-Forensics: High-Performance Byzantine Accountability for Crash Fault Tolerant Protocols</a></em></div>
-            <div>Weizhao Tang, <strong>Peiyao Sheng</strong>, Pronoy Roy, Xuechao Wang, Giulia Fanti, Pramod Viswanath</div>
-            <div class="venue"><a href="https://aftconf.github.io/aft24/index.html" target="_blank" rel="external">Advances in Financial Technologies (AFT), 2024</a></div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2403.13230" target="_blank" rel="external">BFT-PoLoc: A Byzantine Fortified Trigonometric Proof of Location Protocol using Internet Delays</a></em></div>
-            <div><strong>Peiyao Sheng</strong>, Vishal Sevani, Ranvir Rana, Himanshu Tyagi, Pramod Viswanath</div>
-            <div class="venue">Preprint 2024</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2210.11546" target="_blank" rel="external">Proof of Backhaul: Trustfree Measurement of Broadband Bandwidth</a></em></div>
-            <div><strong>Peiyao Sheng</strong>, Nikita Yadav, Vishal Sevani, Arun Babu, SVR Anand, Himanshu Tyagi, Pramod Viswanath</div>
-            <div class="venue"><a href="https://www.ndss-symposium.org/ndss2024/" target="_blank" rel="external">Network and Distributed System Security (NDSS) Symposium, 2024</a></div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2307.16562" target="_blank" rel="external">SAKSHI: Decentralized AI Platforms</a></em></div>
-            <div>Suma Bhat, Canhui Chen, Zerui Cheng, Zhixuan Fang, Ashwin Hebbar, Sreeram Kannan, Ranvir Rana, <strong>Peiyao Sheng</strong>, Himanshu Tyagi, Pramod Viswanath, Xuechao Wang</div>
-            <div class="venue">Preprint 2023</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2210.11571" target="_blank" rel="external">TrustBoost: Boosting Trust among Interoperable Blockchains</a></em></div>
-            <div><strong>Peiyao Sheng</strong>, Xuechao Wang, Kartik Nayak, Sreeram Kannan, Pramod Viswanath</div>
-            <div class="venue"><a href="https://www.sigsac.org/ccs/CCS2023/" target="_blank" rel="external">ACM Conference on Computer and Communications Security (CCS), 2023</a></div>
-        </li>
-        <li>
-            <div><em><a href="https://eprint.iacr.org/2022/1513" target="_blank" rel="external">Player-Replaceability and Forensic Support are Two Sides of the Same (Crypto) Coin</a></em></div>
-            <div><strong>Peiyao Sheng</strong>, Gerui Wang, Kartik Nayak, Sreeram Kannan, Pramod Viswanath</div>
-            <div class="venue"><a href="https://fc23.ifca.ai/" target="_blank" rel="external">Financial Cryptography and Data Security (FC), 2023</a></div>
-        </li>
-        <li>
-            <div><em><a href="https://doi.org/10.1145/3563766.3564093" target="_blank" rel="external">Trust-free Service Measurement and Payments for Decentralized Cellular Networks</a></em></div>
-            <div>S.V.R. Anand, Serhat Arslan, Rajat Chopra, Sachin Katti, Milind Kumar Vaddiraju, Ranvir Rana, <strong>Peiyao Sheng</strong>, Himanshu Tyagi, Pramod Viswanath <i>(alphabetical order)</i></div>
-            <div class="venue"><a href="https://conferences.sigcomm.org/hotnets/2022/" target="_blank" rel="external">ACM Workshop on Hot Topics in Networks (HotNets), 2022</a></div>
-        </li>
-        <li>
-            <div><em><a href="https://dl.acm.org/doi/10.1145/3460120.3484566" target="_blank" rel="external">BFT Protocol Forensics</a></em></div>
-            <div><strong>Peiyao Sheng</strong>, Gerui Wang, Kartik Nayak, Sreeram Kannan, Pramod Viswanath</div>
-            <div class="venue"><a href="https://www.sigsac.org/ccs/CCS2021/" target="_blank" rel="external">ACM Conference on Computer and Communications Security (CCS), 2021</a></div>
-            <div class="award">🏆 Best Paper Runner-Up</div>
-        </li>
-        <li>
-            <div><em><a href="https://arxiv.org/abs/2011.00102" target="_blank" rel="external">ACeD: Scalable Data Availability Oracle</a></em> &nbsp;[<a href="https://github.com/simplespy/ACeD" target="_blank" rel="external">Code</a>]</div>
-            <div><strong>Peiyao Sheng</strong>, Bowen Xue, Sreeram Kannan, Pramod Viswanath</div>
-            <div class="venue"><a href="https://fc21.ifca.ai/" target="_blank" rel="external">Financial Cryptography and Data Security (FC), 2021</a></div>
-        </li>
-    </ul>
+    <div class="pub-full">
+        <h3 class="topic">AI &amp; Language Models</h3>
+        <ul class="pubs">
+            <li>
+                <div><em><a href="https://www.arxiv.org/abs/2511.17671" target="_blank" rel="external">Cross-User Poisoning: User-Task Boundary Failures in Multi-User Collaborative Language Agents</a></em></div>
+                <div>Atharv Singh Patlan, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, S. Ashwin Hebbar, Prateek Mittal, Pramod Viswanath</div>
+                <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2026</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2605.12519" target="_blank" rel="external">Correct Answers from Sound Reasoning: Verifiable Process Supervision for Language Models</a></em></div>
+                <div>Kyuyoung Kim, Kevin Wang, Yunfei Xie, Peiyang Xu, <strong>Peiyao Sheng</strong>, Chen Wei, Zhangyang Wang, Jinwoo Shin, Pramod Viswanath, Sewoong Oh</div>
+                <div class="venue">Conference on Language Modeling (COLM), 2026</div>
+            </li>
+            <li>
+                <div><em>Representation-Aligned Auxiliary Supervision for Language Model Adaptation</em></div>
+                <div>Kyuyoung Kim, <strong>Peiyao Sheng</strong>, Ashwin Hebbar, Peiyang Xu, Yunfei Xie, Kevin Wang, Rui Xin, Chen Wei, Zhangyang Wang, Jinwoo Shin, Pramod Viswanath, Sewoong Oh</div>
+                <div class="venue"><a href="https://lp4fm.github.io/" target="_blank" rel="external">NeurIPS 2026 Workshop on Linguistic Principles for Foundation Models</a></div>
+                <div class="award">🏆 Outstanding Runner-Up Award</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/pdf/2608.04240" target="_blank" rel="external">Hallucinations on the Board: Tool-Augmented Evaluation of LLM Chess Commentary</a></em></div>
+                <div>Ashwin Hebbar, <strong>Peiyao Sheng</strong>, Sewoong Oh, Pramod Viswanath</div>
+                <div class="venue"><a href="https://2027.eacl.org/" target="_blank" rel="external">European Chapter of the Association for Computational Linguistics, 2027</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2503.16248" target="_blank" rel="external">Real AI Agents with Fake Memories: Fatal Context Manipulation Attacks on Web3 Agents</a></em></div>
+                <div>Atharv Singh Patlan, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, S. Ashwin Hebbar, Prateek Mittal, Pramod Viswanath</div>
+                <div class="venue"><a href="https://fc26.ifca.ai/" target="_blank" rel="external">Financial Cryptography and Data Security (FC), 2026</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2506.11928" target="_blank" rel="external">LiveCodeBench Pro: How Do Olympiad Medalists Judge LLMs in Competitive Programming?</a></em></div>
+                <div>Zihan Zheng, Zerui Cheng, Zeyu Shen, Shang Zhou, Kaiyuan Liu, Hansen He, Dongruixuan Li, Stanley Wei, Hangyi Hao, Jianzhu Yao, <strong>Peiyao Sheng</strong>, Zixuan Wang, Wenhao Chai, Aleksandra Korolova, Peter Henderson, Sanjeev Arora, Pramod Viswanath, Jingbo Shang, Saining Xie</div>
+                <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2025</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2502.07760" target="_blank" rel="external">Scalable Fingerprinting of Large Language Models</a></em></div>
+                <div>Anshul Nasery, Jonathan Hayase, Creston Brooks, <strong>Peiyao Sheng</strong>, Himanshu Tyagi, Pramod Viswanath, Sewoong Oh</div>
+                <div class="venue">Conference on Neural Information Processing Systems (NeurIPS), 2025</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/html/2506.04636v2" target="_blank" rel="external">CHANCERY: Evaluating Corporate Governance Reasoning Capabilities in Language Models</a></em></div>
+                <div>Lucas Irwin, Arda Kaz, <strong>Peiyao Sheng</strong>, Pramod Viswanath</div>
+                <div class="venue">Preprint 2025</div>
+            </li>
+            <li>
+                <div><em>GANs for Children: A Generative Data Augmentation Strategy for Children Speech Recognition</em></div>
+                <div><strong>Peiyao Sheng</strong>, Zhuolin Yang, Yanmin Qian</div>
+                <div class="venue"><a href="https://cmsworkshops.com/ASRU2019/Papers/ViewPaper.asp?PaperNum=1134" target="_blank" rel="external">IEEE Automatic Speech Recognition and Understanding Workshop (ASRU), 2019</a></div>
+            </li>
+            <li>
+                <div><em>Data Augmentation using Conditional Generative Adversarial Networks for Robust Speech Recognition</em></div>
+                <div><strong>Peiyao Sheng</strong>, Zhuolin Yang, Hu Hu, Tian Tan, Yanmin Qian</div>
+                <div class="venue"><a href="http://iscslp2018.org/" target="_blank" rel="external">International Symposium on Chinese Spoken Language Processing (ISCSLP), 2018</a></div>
+            </li>
+        </ul>
+
+        <h3 class="topic">Decentralized Systems &amp; Security</h3>
+        <ul class="pubs">
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2405.01459" target="_blank" rel="external">Unconditionally Safe Light Client</a></em></div>
+                <div>Niusha Moshrefi, <strong>Peiyao Sheng</strong><sup class="mentor" title="Co-mentor">&dagger;</sup>, Soubhik Deb, Sreeram Kannan, Pramod Viswanath</div>
+                <div class="venue">International Conference on Blockchain (ICBC), 2025</div>
+                <div class="award">🏆 Best Paper Award</div>
+            </li>
+            <li>
+                <div><em><a href="https://eprint.iacr.org/2024/923" target="_blank" rel="external">On Orchestrating Parallel Broadcasts for Distributed Ledgers</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Chenyuan Wu, Dahlia Malkhi, Michael K. Reiter, Chrysoula Stathakopoulou, Michael Wei, Maofan Yin</div>
+                <div class="venue">Preprint 2024</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2402.07241" target="_blank" rel="external">Proof of Diligence: Cryptoeconomic Security for Rollups</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Ranvir Rana, Himanshu Tyagi, Pramod Viswanath</div>
+                <div class="venue"><a href="https://aftconf.github.io/aft24/index.html" target="_blank" rel="external">Advances in Financial Technologies (AFT), 2024</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2305.09123" target="_blank" rel="external">CFT-Forensics: High-Performance Byzantine Accountability for Crash Fault Tolerant Protocols</a></em></div>
+                <div>Weizhao Tang, <strong>Peiyao Sheng</strong>, Pronoy Roy, Xuechao Wang, Giulia Fanti, Pramod Viswanath</div>
+                <div class="venue"><a href="https://aftconf.github.io/aft24/index.html" target="_blank" rel="external">Advances in Financial Technologies (AFT), 2024</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2403.13230" target="_blank" rel="external">BFT-PoLoc: A Byzantine Fortified Trigonometric Proof of Location Protocol using Internet Delays</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Vishal Sevani, Ranvir Rana, Himanshu Tyagi, Pramod Viswanath</div>
+                <div class="venue">Preprint 2024</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2210.11546" target="_blank" rel="external">Proof of Backhaul: Trustfree Measurement of Broadband Bandwidth</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Nikita Yadav, Vishal Sevani, Arun Babu, SVR Anand, Himanshu Tyagi, Pramod Viswanath</div>
+                <div class="venue"><a href="https://www.ndss-symposium.org/ndss2024/" target="_blank" rel="external">Network and Distributed System Security (NDSS) Symposium, 2024</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2307.16562" target="_blank" rel="external">SAKSHI: Decentralized AI Platforms</a></em></div>
+                <div>Suma Bhat, Canhui Chen, Zerui Cheng, Zhixuan Fang, Ashwin Hebbar, Sreeram Kannan, Ranvir Rana, <strong>Peiyao Sheng</strong>, Himanshu Tyagi, Pramod Viswanath, Xuechao Wang</div>
+                <div class="venue">Preprint 2023</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2210.11571" target="_blank" rel="external">TrustBoost: Boosting Trust among Interoperable Blockchains</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Xuechao Wang, Kartik Nayak, Sreeram Kannan, Pramod Viswanath</div>
+                <div class="venue"><a href="https://www.sigsac.org/ccs/CCS2023/" target="_blank" rel="external">ACM Conference on Computer and Communications Security (CCS), 2023</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://eprint.iacr.org/2022/1513" target="_blank" rel="external">Player-Replaceability and Forensic Support are Two Sides of the Same (Crypto) Coin</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Gerui Wang, Kartik Nayak, Sreeram Kannan, Pramod Viswanath</div>
+                <div class="venue"><a href="https://fc23.ifca.ai/" target="_blank" rel="external">Financial Cryptography and Data Security (FC), 2023</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://doi.org/10.1145/3563766.3564093" target="_blank" rel="external">Trust-free Service Measurement and Payments for Decentralized Cellular Networks</a></em></div>
+                <div>S.V.R. Anand, Serhat Arslan, Rajat Chopra, Sachin Katti, Milind Kumar Vaddiraju, Ranvir Rana, <strong>Peiyao Sheng</strong>, Himanshu Tyagi, Pramod Viswanath <i>(alphabetical order)</i></div>
+                <div class="venue"><a href="https://conferences.sigcomm.org/hotnets/2022/" target="_blank" rel="external">ACM Workshop on Hot Topics in Networks (HotNets), 2022</a></div>
+            </li>
+            <li>
+                <div><em><a href="https://dl.acm.org/doi/10.1145/3460120.3484566" target="_blank" rel="external">BFT Protocol Forensics</a></em></div>
+                <div><strong>Peiyao Sheng</strong>, Gerui Wang, Kartik Nayak, Sreeram Kannan, Pramod Viswanath</div>
+                <div class="venue"><a href="https://www.sigsac.org/ccs/CCS2021/" target="_blank" rel="external">ACM Conference on Computer and Communications Security (CCS), 2021</a></div>
+                <div class="award">🏆 Best Paper Runner-Up</div>
+            </li>
+            <li>
+                <div><em><a href="https://arxiv.org/abs/2011.00102" target="_blank" rel="external">ACeD: Scalable Data Availability Oracle</a></em> &nbsp;[<a href="https://github.com/simplespy/ACeD" target="_blank" rel="external">Code</a>]</div>
+                <div><strong>Peiyao Sheng</strong>, Bowen Xue, Sreeram Kannan, Pramod Viswanath</div>
+                <div class="venue"><a href="https://fc21.ifca.ai/" target="_blank" rel="external">Financial Cryptography and Data Security (FC), 2021</a></div>
+            </li>
+        </ul>
+    </div>
 
     <div id="footer">
-        Last updated: October 2026
+        Last updated: December 2026
     </div>
 </body>
 </html>
